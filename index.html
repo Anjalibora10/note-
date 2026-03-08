@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Letter</title>
+
+<style>
+
+body{
+margin:0;
+background:#a6d8ff;
+font-family:"Britannic Bold", Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* COVER */
+
+#cover{
+background:#66c2ff;
+width:520px;
+height:360px;
+border-radius:15px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+font-size:30px;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* BUTTON */
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* LETTER AREA */
+
+#letter{
+display:none;
+width:520px;
+height:360px;
+position:relative;
+}
+
+/* PAGES */
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+background:#fff9fb;
+border-radius:12px;
+padding:40px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+display:none;
+text-align:center;
+font-size:26px;
+color:#333;
+
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+/* ACTIVE PAGE */
+
+.page.active{
+display:flex;
+animation:pageTurn 0.6s;
+}
+
+/* PAGE TURN ANIMATION */
+
+@keyframes pageTurn{
+
+0%{
+transform:rotateY(-60deg);
+opacity:0;
+}
+
+100%{
+transform:rotateY(0deg);
+opacity:1;
+}
+
+}
+
+/* TURN BUTTON */
+
+.turn{
+margin-top:25px;
+background:white;
+}
+
+/* TROPHY */
+
+.trophy{
+font-size:170px;
+animation:shine 1.2s infinite alternate;
+}
+
+/* GLITTER EFFECT */
+
+@keyframes shine{
+
+from{
+transform:scale(1);
+text-shadow:0 0 10px gold,0 0 20px gold;
+}
+
+to{
+transform:scale(1.1);
+text-shadow:0 0 40px gold,0 0 60px yellow;
+}
+
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+font-size:30px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{top:-10%;}
+100%{top:110%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+
+<div id="cover">
+
+✉️
+
+<div>Do you want to open the letter?</div>
+
+<button onclick="openLetter()">Yes</button>
+<button onclick="alert('Maybe another time 😊')">No</button>
+
+</div>
+
+<!-- LETTER -->
+
+<div id="letter">
+
+<div class="page active">
+🌟 You are the best.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+📚 Your teaching style really makes learning enjoyable.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+😊 You always bring such a positive vibe to the classroom.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+✨ Your classes are honestly the best part of my day.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+🌞 Your smile brightens the classroom.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+🎯 Your classes are always very engaging and interesting.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+💡 Beyond being a brilliant professor, you are such a wonderful person.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+💖 You make every student feel seen, and that is the most beautiful thing about you.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+🌸 You look wonderful today and every day.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+ You make college brighter just by being in it.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+🎓 Your class is my favorite part of this semester.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+⭐ You are perfect.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<div class="page">
+🙏 A THANK YOU for being you.
+<br>
+<button class="turn" onclick="nextPage()">Turn the page ➡</button>
+</div>
+
+<!-- FINAL PAGE -->
+
+<div class="page">
+
+<div class="trophy">🏆</div>
+
+<b>BEST PROFESSOR AWARD</b>
+
+<br><br>
+
+Thank you for being amazing .
+
+<div class="confetti" style="left:20%">✨</div>
+<div class="confetti" style="left:40%">🎉</div>
+<div class="confetti" style="left:60%">✨</div>
+<div class="confetti" style="left:80%">🎉</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openLetter(){
+document.getElementById("cover").style.display="none";
+document.getElementById("letter").style.display="block";
+}
+
+let pages=document.querySelectorAll(".page");
+let current=0;
+
+function nextPage(){
+
+pages[current].classList.remove("active");
+
+current++;
+
+if(current < pages.length){
+pages[current].classList.add("active");
+}
+
+}
+
+</script>
+
+</body>
+</html>
